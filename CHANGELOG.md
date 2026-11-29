@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+
+- Hub-Gerät-ID wird beim Anlegen gespeichert statt über die Identifier gesucht (Deprecation-Warnung von HA).
+
 ## 0.2.4
 
 - Fix: Monitor64-Wartungsfenster wurden als Liste gelesen, obwohl sie als Objekt mit `items` kommen. Das ließ den globalen Wartungssensor beim Hinzufügen scheitern.

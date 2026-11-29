@@ -23,6 +23,7 @@ class Node64Coordinator(DataUpdateCoordinator[dict[str, Any]]):
             update_interval=SCAN_INTERVAL,
         )
         self.client = client
+        self.hub_device_id: str | None = None
         self._stats: dict[str, dict[str, Any]] = {}
         self._stats_at: float | None = None
         self._hp_stats: dict[str, Any] | None = None

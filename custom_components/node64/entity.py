@@ -1,15 +1,13 @@
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity import DeviceInfo
 
 from .const import DOMAIN
 
 
 def hub_id(coordinator: Any, entry: ConfigEntry) -> str | None:
-    device = dr.async_get(coordinator.hass).async_get_device(identifiers={(DOMAIN, entry.entry_id)})
-    return device.id if device else None
+    return coordinator.hub_device_id
 
 
 def subentry_id(entry: ConfigEntry, module: str) -> str | None:
